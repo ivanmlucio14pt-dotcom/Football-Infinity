@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="pt">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#06182b">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Football Infinity — Fan Game</title>
 <style>
@@ -18,7 +20,11 @@
 .pitch{height:300px;background:repeating-linear-gradient(0deg,#197847 0 45px,#146b3e 45px 90px);border:3px solid white;border-radius:8px;position:relative}.pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #ffffffaa}.mid{position:absolute;width:80px;height:80px;border:2px solid #ffffffaa;border-radius:50%;left:calc(50% - 40px);top:calc(50% - 40px)}.teamline{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center}.teamline div{display:flex;justify-content:space-around;width:100%}.pawn{background:#082c43;border:1px solid #f6db85;border-radius:20px;padding:6px;font-size:12px}
 @media(max-width:650px){.hero{grid-template-columns:1fr}.promo{min-height:150px}.promo .star{font-size:48px}.lower{grid-template-columns:1fr}.top{height:auto;align-items:flex-start;gap:8px;flex-direction:column}.resources{justify-content:flex-start}.main{padding-top:10px}}
 </style></head>
-<body><div class="app">
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./service-worker.js");
+}
+</script><body><div class="app">
 <header class="top"><div class="club"><div class="crest">⚽</div><div><div id="clubName">NORTH CITY</div><small>NV 20 · 307/1200 XP</small></div></div><div class="resources"><span class="res">🪙 ∞</span><span class="res">💎 ∞</span><span class="res">⚡ ∞</span><span class="res">🎟️ ∞</span></div></header>
 <main class="main">
 <section id="home" class="page active">
