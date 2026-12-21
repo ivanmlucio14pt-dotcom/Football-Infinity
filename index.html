@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#06182b">
+<title>Football Infinity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06182b;color:#fff;font-family:Arial,sans-serif}
+.app{min-height:100vh;background:radial-gradient(ellipse at 75% 15%,#087e9a 0,#075078 25%,#092b50 52%,#07172c 100%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 4%;background:#07192acc;border-bottom:1px solid #54d9d4;flex-wrap:wrap}
+.club{display:flex;gap:10px;align-items:center;font-weight:bold}.crest{width:42px;height:42px;border:2px solid #d5bd65;border-radius:8px;display:grid;place-items:center;background:#193c67;font-size:23px}
+.resources{display:flex;gap:7px;flex-wrap:wrap}.res{background:#09253a;border:1px solid #52b7c4;border-radius:18px;padding:7px 10px;font-weight:bold;font-size:12px}
+main{max-width:1000px;margin:auto;padding:16px 14px 90px}.page{display:none}.page.active{display:block}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.banner,.promo,.tile{border:1px solid #42d8dc;border-radius:14px;background:linear-gradient(120deg,#0d426e,#041b37);padding:20px}
+.banner h1{font-size:clamp(28px,6vw,48px);line-height:1;margin:12px 0}.welcome{font-size:11px;color:#8fffe7;letter-spacing:2px;font-weight:bold}.banner p{color:#c7f5ff}
+.cta,.back,.action{border:0;border-radius:9px;padding:12px 17px;font-weight:900;cursor:pointer;background:linear-gradient(#65f1ed,#05a8d1);color:#03243b}
+.promo{display:flex;flex-direction:column;justify-content:space-between}.star{text-align:center;font-size:65px}.promo strong{font-size:20px;color:#ffe7a0}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.tile{display:flex;justify-content:space-between;align-items:center;cursor:pointer}.tile h3{margin:0 0 7px}.big{font-size:40px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#071a2af2;border-top:2px solid #46c6ca;display:flex;justify-content:space-around;z-index:5}
+.bottom button{background:transparent;color:#e3f7fa;border:0;font-weight:bold;font-size:11px;padding:12px 5px}.bottom button.active{color:#55ffb9}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.pcard{background:linear-gradient(145deg,#b99a50,#344b6b 40%,#102b47);border:2px solid #f1d78d;border-radius:12px;text-align:center;padding:10px;min-height:165px}.ovr{font-size:27px;font-weight:900;color:#fff1b7}.face{font-size:38px}.pcard b{display:block;font-size:13px}.pcard small{font-size:10px}.pcard button{margin-top:8px;background:#ffe08b;border:0;padding:7px;border-radius:7px;font-weight:bold}
+.matchHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#field{width:100%;display:block;border:3px solid #fff;border-radius:9px;background:#167343;touch-action:none}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.controls button{padding:16px 5px;font-size:15px}
+.hint{color:#bfefff;font-size:13px;line-height:1.4}
+.back{margin:10px 0;background:#0b7894;color:white}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.promo{min-height:130px}.lower{grid-template-columns:1fr}.star{font-size:42px}main{padding-top:10px}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div class="club"><div class="crest">⚽</div><div><div>NORTH CITY</div><small>ÉPOCA 2026/27 · GER 116</small></div></div><div class="resources"><span class="res">🪙 ∞</span><span class="res">💎 ∞</span><span class="res">⚡ ∞</span><span class="res">🎟️ ∞</span></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="banner"><div class="welcome">FOOTBALL INFINITY</div><h1>A TUA ÉPOCA<br>COMEÇA AGORA</h1><p>Constrói a tua equipa e conquista o relvado. Joga offline contra a equipa BOT FC.</p><button class="cta" onclick="showPage('play')">JOGAR AGORA</button></div><div class="promo"><h3>EVENTO ESPECIAL</h3><div class="star">🏆</div><div><strong>ÍCONE 99</strong><br><small>Recompensas ilimitadas no modo de jogo</small></div></div></div>
+ <div class="lower"><div class="tile" onclick="showPage('club')"><div><h3>CLUBE</h3><b>GER 116</b><br><small>Ver plantel</small></div><div class="big">🛡️</div></div><div class="tile" onclick="showPage('market')"><div><h3>MERCADO</h3><small>Contratar jogadores</small></div><div class="big">⇄</div></div></div>
+</section>
+<section id="club" class="page"><button class="back" onclick="showPage('home')">← VOLTAR</button><h2>O MEU PLANTEL · GER 116</h2><div class="cards" id="squad"></div></section>
+<section id="market" class="page"><button class="back" onclick="showPage('home')">← VOLTAR</button><h2>MERCADO DE JOGADORES</h2><p>Orçamento disponível: ∞</p><div class="cards" id="marketCards"></div></section>
+<section id="play" class="page">
+ <button class="back" onclick="showPage('home')">← VOLTAR</button>
+ <div class="matchHead"><h2> NORTH CITY vs BOT FC</h2><strong id="score">0 - 0</strong><strong id="clock">90:00</strong></div>
+ <canvas id="field" width="900" height="560" aria-label="Campo de futebol"></canvas>
+ <p id="commentary" class="hint">Usa as setas ou WASD para mover. Passe: Espaço. Remate: botão REMATAR.</p>
+ <div class="controls"><button class="action" onclick="shoot()">REMATAR ⚽</button><button class="action" onclick="passBall()">PASSE</button><button class="action" onclick="togglePause()" id="pauseBtn">PAUSAR</button></div>
+ <p class="hint">No telemóvel: arrasta o dedo no campo para mover o jogador. Toca em REMATAR ou PASSE para jogar.</p>
+</section>
+</main>
+<nav class="bottom"><button class="active" onclick="showPage('home',this)">⌂ INÍCIO</button><button onclick="showPage('club',this)">♟ CLUBE</button><button onclick="showPage('market',this)">⇄ MERCADO</button><button onclick="showPage('play',this)">⚽ JOGAR</button></nav>
+</div>
+<script>
+const players=[['99','PL','K. Mbappé','🔥'],['98','PL','E. Haaland','💥'],['97','ED','L. Yamal','⚡'],['97','MC','J. Bellingham','⭐'],['98','EE','Vinícius Jr.','✨'],['95','DC','R. Dias','🛡️'],['95','MC','Vitinha','🎯'],['94','GR','D. Costa','🧤']];
+let owned=[0,2,3,5,6,7];
+function card(p,i,market){return `<div class="pcard"><div class="ovr">${p[0]}</div><small>${p[1]}</small><div class="face">${p[3]}</div><b>${p[2]}</b><small>JOGADOR ESPECIAL</small>${market?`<br><button onclick="sign(${i})">${owned.includes(i)?'CONTRATADO':'CONTRATAR ∞'}</button>`:''}</div>`}
+function render(){document.getElementById('squad').innerHTML=owned.map(i=>card(players[i],i,false)).join('');document.getElementById('marketCards').innerHTML=players.map((p,i)=>card(p,i,true)).join('')}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');render();if(id==='play'&&!match.started)startMatch()}
+function sign(i){if(!owned.includes(i))owned.push(i);render();alert(players[i][2]+' contratado! Recursos restantes: ∞')}
+const canvas=document.getElementById('field'),ctx=canvas.getContext('2d');
+const match={started:false,paused:false,seconds:5400,home:0,away:0,keys:{},last:0};
+let user={x:450,y:430,r:15,speed:3.3},ball={x:450,y:280,vx:0,vy:0,owner:'home'};
+let mates=[{x:300,y:385},{x:600,y:385},{x:450,y:350},{x:220,y:280},{x:680,y:280},{x:360,y:175},{x:540,y:175},{x:450,y:110},{x:450,y:500}];
+let bots=[{x:300,y:170},{x:600,y:170},{x:450,y:220},{x:220,y:260},{x:680,y:260},{x:360,y:320},{x:540,y:320},{x:450,y:60},{x:450,y:520}];
+function resetMatch(){match.started=true;match.paused=false;match.seconds=5400;match.home=0;match.away=0;user={x:450,y:430,r:15,speed:3.3};ball={x:450,y:280,vx:0,vy:0,owner:'home'};document.getElementById('score').textContent='0 - 0';document.getElementById('clock').textContent='90:00';document.getElementById('pauseBtn').textContent='PAUSAR'}
+function startMatch(){if(!match.started)resetMatch()}
+function drawField(){
+ ctx.clearRect(0,0,900,560);for(let y=0;y<560;y+=70){ctx.fillStyle=(y/70)%2?'#146b3e':'#197847';ctx.fillRect(0,y,900,70)}
+ ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;ctx.strokeRect(12,12,876,536);ctx.beginPath();ctx.moveTo(450,12);ctx.lineTo(450,548);ctx.stroke();ctx.beginPath();ctx.arc(450,280,75,0,Math.PI*2);ctx.stroke();ctx.strokeRect(12,170,125,220);ctx.strokeRect(763,170,125,220);ctx.strokeRect(12,220,48,120);ctx.strokeRect(840,220,48,120);
+ ctx.fillStyle='#eee';ctx.fillRect(0,230,12,100);ctx.fillRect(888,230,12,100);
+ function player(p,color,label){ctx.beginPath();ctx.fillStyle=color;ctx.arc(p.x,p.y,15,0,Math.PI*2);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText(label,p.x,p.y-22)}
+ mates.forEach((p,i)=>player(p,'#16b8e8','N'+(i+2)));bots.forEach((p,i)=>player(p,'#e94d55','B'+(i+1)));player(user,'#f3c64e','TU');
+ ctx.beginPath();ctx.fillStyle='#fff';ctx.arc(ball.x,ball.y,8,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#111';ctx.lineWidth=2;ctx.stroke();
+}
+function clamp(p){p.x=Math.max(30,Math.min(870,p.x));p.y=Math.max(30,Math.min(530,p.y))}
+function update(dt){
+ if(!match.started||match.paused)return;
+ match.seconds=Math.max(0,match.seconds-dt/1000*60);
+ const k=match.keys;let dx=(k.ArrowRight||k.d?1:0)-(k.ArrowLeft||k.a?1:0),dy=(k.ArrowDown||k.s?1:0)-(k.ArrowUp||k.w?1:0);
+ if(dx||dy){let l=Math.hypot(dx,dy);user.x+=dx/l*user.speed*dt/16;user.y+=dy/l*user.speed*dt/16;clamp(user)}
+ if(ball.owner==='home'){ball.x=user.x-12;ball.y=user.y-18;ball.vx=ball.vy=0}
+ else if(ball.owner==='loose'){ball.x+=ball.vx*dt/16;ball.y+=ball.vy*dt/16;ball.vx*=.985;ball.vy*=.985;if(Math.hypot(ball.vx,ball.vy)<.15)ball.owner='loose';if(Math.hypot(ball.x-user.x,ball.y-user.y)<24){ball.owner='home';}}
+ else {ball.x+=ball.vx*dt/16;ball.y+=ball.vy*dt/16;ball.vx*=.99;ball.vy*=.99;if(Math.hypot(ball.x-user.x,ball.y-user.y)<25){ball.owner='home';}}
+ bots.forEach((p,i)=>{let tx=ball.x,ty=ball.y;if(i%3===0){tx+= (i-4)*12;ty+=70}let vx=tx-p.x,vy=ty-p.y,l=Math.hypot(vx,vy)||1;p.x+=vx/l*.7*dt/16;p.y+=vy/l*.7*dt/16;clamp(p)});
+ if(ball.x<10){if(ball.y>220&&ball.y<340){match.away++;goal('O BOT FC marcou!');}else{ball.x=25;ball.vx=Math.abs(ball.vx)}}if(ball.x>890){if(ball.y>220&&ball.y<340){match.home++;goal('GOLOOOO! NORTH CITY!');}else{ball.x=875;ball.vx=-Math.abs(ball.vx)}}if(ball.y<10||ball.y>550){ball.vy*=-1;ball.y=Math.max(20,Math.min(540,ball.y))}
+ document.getElementById('score').textContent=match.home+' - '+match.away;let sec=Math.ceil(match.seconds/60);document.getElementById('clock').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ if(match.seconds<=0){match.paused=true;document.getElementById('commentary').textContent='Fim do jogo! Resultado: '+match.home+' - '+match.away+'.';document.getElementById('pauseBtn').textContent='NOVO JOGO'}
+}
+function goal(msg){document.getElementById('commentary').textContent=msg;ball.x=450;ball.y=280;user.x=450;user.y=430;ball.owner='home';ball.vx=ball.vy=0}
+function shoot(){if(!match.started)startMatch();if(match.paused){resetMatch();return}if(ball.owner!=='home'){document.getElementById('commentary').textContent='Recupera a bola antes de rematar!';return}ball.owner='shot';ball.x=user.x;ball.y=user.y-20;ball.vx=0;ball.vy=-11;document.getElementById('commentary').textContent='Remate! A bola segue em direcção à baliza.'}
+function passBall(){if(!match.started)startMatch();if(match.paused)return;if(ball.owner!=='home'){document.getElementById('commentary').textContent='A tua equipa precisa de recuperar a bola.';return}let target=mates.reduce((best,p)=>p.y<best.y?p:best,mates[0]);ball.owner='pass';ball.x=user.x;ball.y=user.y-18;let dx=target.x-ball.x,dy=target.y-ball.y,l=Math.hypot(dx,dy)||1;ball.vx=dx/l*9;ball.vy=dy/l*9;document.getElementById('commentary').textContent='Passe efectuado para um colega de equipa!';setTimeout(()=>{if(ball.owner==='pass'){ball.owner='home';user.x=target.x;user.y=target.y}},550)}
+function togglePause(){if(!match.started)startMatch();if(match.seconds<=0){resetMatch();return}match.paused=!match.paused;document.getElementById('pauseBtn').textContent=match.paused?'CONTINUAR':'PAUSAR';document.getElementById('commentary').textContent=match.paused?'Jogo em pausa.':'O jogo recomeçou.'}
+window.addEventListener('keydown',e=>{match.keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.code==='Space')shoot()});
+window.addEventListener('keyup',e=>match.keys[e.key]=false);
+let pointer=null;canvas.addEventListener('pointerdown',e=>{pointer=e.pointerId;canvas.setPointerCapture(pointer);movePointer(e)});canvas.addEventListener('pointermove',e=>{if(pointer===e.pointerId)movePointer(e)});canvas.addEventListener('pointerup',()=>pointer=null);canvas.addEventListener('pointercancel',()=>pointer=null);
+function movePointer(e){const r=canvas.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*900,y=(e.clientY-r.top)/r.height*560;user.x=x;user.y=y;clamp(user);if(ball.owner==='home'){ball.x=user.x-12;ball.y=user.y-18}}
+function loop(t){let dt=Math.min(40,t-(match.last||t));match.last=t;update(dt);drawField();requestAnimationFrame(loop)}
+render();requestAnimationFrame(loop);
+</script></body></html>
